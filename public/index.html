@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Multiplayer — Vercel Edition</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>Snake Multiplayer</h1>
+        <p class="subtitle">Distinct Colors · Body Food Drops · 1-Click Vercel</p>
+      </div>
+      <div class="setup-controls">
+        <label class="select-wrap">
+          <span>Mode</span>
+          <select id="mode-select">
+            <option value="solo">Solo (1P)</option>
+            <option value="local2" selected>Local 2P</option>
+            <option value="local3">Local 3P</option>
+            <option value="online">Online Room</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span>Speed</span>
+          <select id="speed-select">
+            <option value="normal" selected>Normal (100 ms)</option>
+            <option value="fast">Fast (50 ms)</option>
+            <option value="turbo">Turbo (15 ms)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section id="online-panel" class="online-panel hidden">
+      <div class="online-row">
+        <button id="host-room-btn" class="btn btn-primary" type="button">Host Room</button>
+        <input id="room-input" type="text" placeholder="Enter Room ID" maxlength="16" />
+        <button id="join-room-btn" class="btn" type="button">Join</button>
+        <button id="copy-link-btn" class="btn hidden" type="button">Copy Invite</button>
+      </div>
+      <p id="room-status" class="room-status">Create a room or enter a friend's Room ID to play online.</p>
+    </section>
+
+    <section id="players-hud" class="players-hud" aria-label="Player scoreboard"></section>
+
+    <section class="board-wrap">
+      <div id="meal-toast" class="meal-toast" aria-live="polite">Yashwanthaaaa!</div>
+      <canvas id="game-canvas" width="600" height="500" aria-label="Multiplayer Snake board"></canvas>
+
+      <div id="status-overlay" class="overlay hidden" role="status" aria-live="assertive">
+        <div class="overlay-card">
+          <h2 id="overlay-title">PAUSED</h2>
+          <p id="overlay-subtitle">Press P or Space to resume</p>
+          <button id="overlay-action" class="btn btn-primary" type="button">Resume</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <div class="action-buttons">
+        <button id="pause-btn" class="btn" type="button">Pause (P)</button>
+        <button id="restart-btn" class="btn btn-primary" type="button">Restart (R)</button>
+        <button id="sound-btn" class="btn btn-sound" type="button" aria-pressed="true">Sound: On</button>
+      </div>
+
+      <p id="controls-legend" class="legend">
+        P1: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> ·
+        P2: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ·
+        P3: <kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> ·
+        Pause: <kbd>P</kbd>/<kbd>Space</kbd> · Restart: <kbd>R</kbd>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="/engine.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
